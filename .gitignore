@@ -1,0 +1,5 @@
+src/
+.claude/worktrees/
+obj-*/
+*.rpm
+documentation.list
