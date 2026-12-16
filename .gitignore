@@ -3,3 +3,4 @@ src/
 obj-*/
 *.rpm
 documentation.list
+sysroot-*/
