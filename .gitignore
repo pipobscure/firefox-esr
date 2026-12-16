@@ -4,3 +4,5 @@ obj-*/
 *.rpm
 documentation.list
 sysroot-*/
+.mozbuild/
+build-*.log

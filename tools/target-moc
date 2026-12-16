@@ -1,0 +1,8 @@
+#!/bin/sh
+# Run the sysroot's Qt 5.6 moc (or rcc, when called through a symlink named
+# target-rcc). The host has no aarch64 emulation, so run it in the Sailfish SDK
+# build engine, where /home is mounted at the same path.
+tool=${0##*/}
+tool=${tool#target-}
+exec "$HOME/SailfishOS/bin/sfdk" engine exec sb2 -t "${SFOS_TARGET:-ffesr-aarch64}" \
+    "/usr/lib64/qt5/bin/$tool" "$@"
