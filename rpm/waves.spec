@@ -185,6 +185,8 @@ cp -a "$inst"/usr/share/waves/. "$R%{_datadir}/waves/"
 install -D -m 644 data/waves.desktop "$R%{_datadir}/applications/waves.desktop"
 install -D -m 644 data/fyi.pip.waves.service "$R%{_datadir}/dbus-1/services/fyi.pip.waves.service"
 install -D -m 644 data/fyi.pip.waves.ui.service "$R%{_datadir}/dbus-1/services/fyi.pip.waves.ui.service"
+# Starts web apps from their app grid links (see webapp.h).
+install -D -m 644 data/fyi.pip.waves.webapps.service "$R%{_datadir}/dbus-1/services/fyi.pip.waves.webapps.service"
 install -D -m 644 data/waves.profile "$R%{_sysconfdir}/sailjail/permissions/waves.profile"
 # Sandboxed apps are launched through their own booster instance.
 install -D -m 644 data/50-waves.conf "$R%{_userunitdir}/user-session.target.d/50-waves.conf"
@@ -204,5 +206,6 @@ fi
 %{_datadir}/applications/waves.desktop
 %{_datadir}/dbus-1/services/fyi.pip.waves.service
 %{_datadir}/dbus-1/services/fyi.pip.waves.ui.service
+%{_datadir}/dbus-1/services/fyi.pip.waves.webapps.service
 %config %{_sysconfdir}/sailjail/permissions/waves.profile
 %{_userunitdir}/user-session.target.d/50-waves.conf

@@ -1,8 +1,10 @@
 # -*- mode: sh -*-
 # Sailjail profile for Waves, after the stock sailfish-browser.profile.
 dbus-user.own fyi.pip.waves.ui
-# Each web app from the app grid runs as its own instance.
+# Each web app from the app grid runs as its own instance, started by the
+# launcher service when the browser opens the app's link.
 dbus-user.own fyi.pip.waves.webapp.*
+dbus-user.own fyi.pip.waves.webapps
 dbus-user.call com.jolla.settings=com.jolla.settings.ui.showTransfers@/com/jolla/settings/ui
 
 dbus-system.talk org.nemomobile.devicelock
