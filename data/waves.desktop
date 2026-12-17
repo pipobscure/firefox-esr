@@ -13,6 +13,7 @@ X-Maemo-Method=fyi.pip.waves.ui.openUrl
 X-apkd-packageName=fyi.pip.waves.waves
 
 [X-Sailjail]
-Permissions=WebView;Audio;Camera;Location;Internet;UserDirs;RemovableMedia;MediaIndexing
+# Notifications: talk to org.freedesktop.Notifications for web notifications.
+Permissions=WebView;Audio;Camera;Location;Internet;UserDirs;RemovableMedia;MediaIndexing;Notifications
 OrganizationName=fyi.pip
 ApplicationName=waves
