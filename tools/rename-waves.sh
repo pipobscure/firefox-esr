@@ -1,0 +1,47 @@
+#!/bin/bash
+# Give staged copies of the browser frontends Waves' identity, so they can be
+# installed next to the stock Sailfish Browser: own D-Bus names, dconf keys,
+# data, translations, profile and component directories.
+#
+#   rename-waves.sh <source dir>...
+set -euo pipefail
+
+wavesdir=/usr/lib64/waves
+
+rules=(
+    -e 's|org\.sailfishos\.browser|fyi.pip.waves|g'
+    -e 's|org\.sailfishos/browser|fyi.pip/waves|g'
+    -e 's|/apps/sailfish-browser|/apps/waves|g'
+    -e 's|/usr/share/sailfish-browser|/usr/share/waves|g'
+    -e 's|/usr/share/translations|/usr/share/waves/translations|g'
+    -e "s|\\\$\\\$\\[QT_INSTALL_LIBS\\]/mozembedlite|$wavesdir/mozembedlite|g"
+    -e "s|/usr/lib64/mozembedlite|$wavesdir/mozembedlite|g"
+    -e 's|_MOZEMBED_CACHE_CLEAN_|_WAVES_CACHE_CLEAN_|g'
+)
+
+for dir in "$@"; do
+    grep -rlI --exclude-dir=.git -e 'org\.sailfishos\.browser' \
+        -e 'org\.sailfishos/browser' -e '/apps/sailfish-browser' \
+        -e '/usr/share/sailfish-browser' -e '/usr/share/translations' \
+        -e 'mozembedlite' -e '_MOZEMBED_CACHE_CLEAN_' "$dir" |
+        xargs -r sed -i "${rules[@]}"
+done
+
+# The application and organisation names choose the profile, cache and
+# config directories (~/.local/share/fyi.pip/waves, ...) and must match the
+# Sailjail section of the desktop file.
+for main in "$@"; do
+    f=$main/apps/browser/main.cpp
+    [ -f "$f" ] || continue
+    sed -i -e 's|setApplicationName(QStringLiteral("browser"))|setApplicationName(QStringLiteral("waves"))|' \
+           -e 's|setOrganizationName(QStringLiteral("org.sailfishos"))|setOrganizationName(QStringLiteral("fyi.pip"))|' "$f"
+    grep -q '"waves"' "$f" && grep -q '"fyi.pip"' "$f" ||
+        { echo "rename-waves: application name not found in $f" >&2; exit 1; }
+    # The browser's QML and data directory is named after the binary.
+    pro=$main/apps/browser/browser.pro
+    sed -i 's|^DEPLOYMENT_PATH = /usr/share/\$\$TARGET$|DEPLOYMENT_PATH = /usr/share/waves|' "$pro"
+    grep -q '^DEPLOYMENT_PATH = /usr/share/waves$' "$pro" ||
+        { echo "rename-waves: DEPLOYMENT_PATH not found in $pro" >&2; exit 1; }
+    # Load Waves' own WebView and engine QML modules.
+    echo "DEFINES += BROWSER_QML_IMPORT_PATH=\\\"\\\\\\\"$wavesdir/qml\\\\\\\"\\\"" >> "$main/defaults.pri"
+done

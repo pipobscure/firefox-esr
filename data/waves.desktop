@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Waves
+Icon=icon-launcher-browser
+Exec=/usr/bin/invoker --type=silica-qt5 -A -- /usr/bin/waves %U
+Comment=Web browser with a current Gecko engine
+X-Maemo-Service=fyi.pip.waves.ui
+X-Maemo-Object-Path=/ui
+X-Maemo-Method=fyi.pip.waves.ui.openUrl
+
+[X-Sailjail]
+Permissions=WebView;Audio;Camera;Location;Internet;UserDirs;RemovableMedia;MediaIndexing
+OrganizationName=fyi.pip
+ApplicationName=waves
