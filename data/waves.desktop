@@ -8,6 +8,9 @@ MimeType=text/html;application/xhtml+xml;application/xml;text/xml;x-scheme-handl
 X-Maemo-Service=fyi.pip.waves.ui
 X-Maemo-Object-Path=/ui
 X-Maemo-Method=fyi.pip.waves.ui.openUrl
+# Lets the home screen match the browser window by its Wayland surface
+# class rather than by program name, which web apps share.
+X-apkd-packageName=fyi.pip.waves.waves
 
 [X-Sailjail]
 Permissions=WebView;Audio;Camera;Location;Internet;UserDirs;RemovableMedia;MediaIndexing

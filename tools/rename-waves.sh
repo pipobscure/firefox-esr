@@ -17,13 +17,17 @@ rules=(
     -e "s|\\\$\\\$\\[QT_INSTALL_LIBS\\]/mozembedlite|$wavesdir/mozembedlite|g"
     -e "s|/usr/lib64/mozembedlite|$wavesdir/mozembedlite|g"
     -e 's|_MOZEMBED_CACHE_CLEAN_|_WAVES_CACHE_CLEAN_|g'
+    # Web apps added to the app grid launch the Waves binary.
+    -e 's|/usr/bin/sailfish-browser|/usr/bin/waves|g'
+    -e 's|sailfish-browser-%2|waves-%2|g'
 )
 
 for dir in "$@"; do
     grep -rlI --exclude-dir=.git -e 'org\.sailfishos\.browser' \
         -e 'org\.sailfishos/browser' -e '/apps/sailfish-browser' \
         -e '/usr/share/sailfish-browser' -e '/usr/share/translations' \
-        -e 'mozembedlite' -e '_MOZEMBED_CACHE_CLEAN_' "$dir" |
+        -e 'mozembedlite' -e '_MOZEMBED_CACHE_CLEAN_' \
+        -e '/usr/bin/sailfish-browser' -e 'sailfish-browser-%2' "$dir" |
         xargs -r sed -i "${rules[@]}"
 done
 
