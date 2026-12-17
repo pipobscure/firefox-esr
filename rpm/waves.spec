@@ -41,6 +41,7 @@ BuildRequires:  qt5-qttools-linguist
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  libtool
+BuildRequires:  rpm-devel
 
 Requires:   mapplauncherd-booster-silica-qt5
 Requires:   sailfishsilica-qt5 >= 1.2.33
@@ -55,6 +56,8 @@ Requires:   amber-qml-plugin-mpris >= 1.2.10
 Requires:   sailfish-policy >= 0.3.31
 # CA certificates for the bundled NSS.
 Requires:   p11-kit-nss-ckbi
+# Builds the packages of web apps added to the app grid.
+Requires:   rpm-build-libs
 
 %description
 Waves is the Sailfish OS browser with a current Gecko engine (Firefox ESR
@@ -195,8 +198,10 @@ for size in 86 108 128 172 256; do
 done
 install -D -m 644 data/fyi.pip.waves.service "$R%{_datadir}/dbus-1/services/fyi.pip.waves.service"
 install -D -m 644 data/fyi.pip.waves.ui.service "$R%{_datadir}/dbus-1/services/fyi.pip.waves.ui.service"
-# Starts web apps from their app grid links (see webapp.h).
+# Starts web apps from the app grid links of earlier versions (see webapp.h).
 install -D -m 644 data/fyi.pip.waves.webapps.service "$R%{_datadir}/dbus-1/services/fyi.pip.waves.webapps.service"
+# Web app packages put their links to the browser here (see webapppackage.h).
+mkdir -p "$R%{_libexecdir}/waves/apps"
 install -D -m 644 data/waves.profile "$R%{_sysconfdir}/sailjail/permissions/waves.profile"
 # Sandboxed apps are launched through their own booster instance.
 install -D -m 644 data/50-waves.conf "$R%{_userunitdir}/user-session.target.d/50-waves.conf"
@@ -218,5 +223,7 @@ fi
 %{_datadir}/dbus-1/services/fyi.pip.waves.service
 %{_datadir}/dbus-1/services/fyi.pip.waves.ui.service
 %{_datadir}/dbus-1/services/fyi.pip.waves.webapps.service
+%dir %{_libexecdir}/waves
+%dir %{_libexecdir}/waves/apps
 %config %{_sysconfdir}/sailjail/permissions/waves.profile
 %{_userunitdir}/user-session.target.d/50-waves.conf

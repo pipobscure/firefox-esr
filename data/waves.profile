@@ -6,6 +6,10 @@ dbus-user.own fyi.pip.waves.ui
 dbus-user.own fyi.pip.waves.webapp.*
 dbus-user.own fyi.pip.waves.webapps
 dbus-user.call com.jolla.settings=com.jolla.settings.ui.showTransfers@/com/jolla/settings/ui
+# Web apps added to the app grid are packages of their own: ask the system to
+# install them and hear how it went.
+dbus-user.talk org.sailfishos.installationhandler
+dbus-user.broadcast org.sailfishos.installationhandler=org.sailfishos.installationhandler.*@/*
 
 dbus-system.talk org.nemomobile.devicelock
 dbus-system.call org.nemomobile.devicelock=org.nemomobile.devicelock.Authenticator.*@/authenticator
