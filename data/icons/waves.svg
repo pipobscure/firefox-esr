@@ -25,10 +25,25 @@
   </defs>
   <g clip-path="url(#disc)">
     <rect width="256" height="256" fill="url(#sky)"/>
-    <circle cx="128" cy="104" r="34" fill="#fff4d6" opacity="0.9"/>
+    <circle cx="172" cy="88" r="21" fill="#fff4d6" opacity="0.9"/>
     <path fill="url(#far)" d="M0 118 C 32 98, 64 98, 96 118 S 160 138, 192 118 S 240 98, 256 108 V 256 H 0 Z"/>
     <path fill="#ffffff" opacity="0.85" d="M0 150 C 32 128, 64 128, 96 150 S 160 172, 192 150 S 240 128, 256 140 V 152 C 240 142, 216 142, 192 162 S 128 184, 96 162 S 32 140, 0 162 Z"/>
     <path fill="url(#mid)" d="M0 160 C 32 140, 64 140, 96 160 S 160 182, 192 160 S 240 140, 256 150 V 256 H 0 Z"/>
+    <!-- A surfer riding down the face of the central wave: you need waves to surf. -->
+    <g transform="translate(92 158) scale(1.3) translate(-166 -170)">
+      <ellipse cx="166" cy="171" rx="22" ry="4.5" transform="rotate(26 166 171)" fill="#ffffff"/>
+      <g fill="none" stroke="#0c2a5e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <!-- legs in a low stance, knees bent -->
+        <path d="M176 171 L173 160 L165 151"/>
+        <path d="M157 162 L157 155 L165 151"/>
+        <!-- torso leaning into the ride -->
+        <path d="M165 151 L168 138"/>
+        <!-- arms spread for balance -->
+        <path d="M167 141 L153 146"/>
+        <path d="M167 141 L181 135"/>
+      </g>
+      <circle cx="171" cy="130" r="6.5" fill="#0c2a5e"/>
+    </g>
     <path fill="#ffffff" opacity="0.85" d="M-32 196 C 0 174, 32 174, 64 196 S 128 218, 160 196 S 224 174, 256 196 V 208 C 224 188, 192 188, 160 208 S 96 230, 64 208 S 0 186, -32 208 Z"/>
     <path fill="url(#near)" d="M-32 206 C 0 186, 32 186, 64 206 S 128 228, 160 206 S 224 186, 256 206 V 256 H -32 Z"/>
   </g>
