@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Waves launcher icon. Rendered to the PNG sizes next to it by
+     tools/render-icons.sh. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffcf6e"/>
+      <stop offset="0.6" stop-color="#ff8a5c"/>
+    </linearGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5fe0d2"/>
+      <stop offset="1" stop-color="#2bb3c0"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2293d4"/>
+      <stop offset="1" stop-color="#1668b0"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#174a92"/>
+      <stop offset="1" stop-color="#0c2a5e"/>
+    </linearGradient>
+    <clipPath id="disc">
+      <circle cx="128" cy="128" r="120"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#disc)">
+    <rect width="256" height="256" fill="url(#sky)"/>
+    <circle cx="128" cy="104" r="34" fill="#fff4d6" opacity="0.9"/>
+    <path fill="url(#far)" d="M0 118 C 32 98, 64 98, 96 118 S 160 138, 192 118 S 240 98, 256 108 V 256 H 0 Z"/>
+    <path fill="#ffffff" opacity="0.85" d="M0 150 C 32 128, 64 128, 96 150 S 160 172, 192 150 S 240 128, 256 140 V 152 C 240 142, 216 142, 192 162 S 128 184, 96 162 S 32 140, 0 162 Z"/>
+    <path fill="url(#mid)" d="M0 160 C 32 140, 64 140, 96 160 S 160 182, 192 160 S 240 140, 256 150 V 256 H 0 Z"/>
+    <path fill="#ffffff" opacity="0.85" d="M-32 196 C 0 174, 32 174, 64 196 S 128 218, 160 196 S 224 174, 256 196 V 208 C 224 188, 192 188, 160 208 S 96 230, 64 208 S 0 186, -32 208 Z"/>
+    <path fill="url(#near)" d="M-32 206 C 0 186, 32 186, 64 206 S 128 228, 160 206 S 224 186, 256 206 V 256 H -32 Z"/>
+  </g>
+  <circle cx="128" cy="128" r="117" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="6"/>
+</svg>

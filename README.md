@@ -39,7 +39,8 @@ The engine is cross-compiled on a Linux host (rust with the
 `aarch64-unknown-linux-gnu` target, clang/lld, cbindgen >= 0.29.4) against a
 sysroot exported from a Sailfish SDK aarch64 target; the Sailfish SDK's own
 toolchain is too old for Gecko 153. The frontends and the RPM are built with
-`sfdk` in that target.
+`sfdk` in that target. `stage.sh` renders the launcher icon with
+`rsvg-convert` (librsvg).
 
 Expected layout (checkouts under `.claude/worktrees/` of this repository):
 `gecko-dev/` with the Firefox tree, the patch series applied, at

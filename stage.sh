@@ -44,4 +44,10 @@ done
     "$STAGE"/sailfish-components-webview "$STAGE"/sailfish-browser
 
 cp -r "$here/rpm" "$here/data" "$STAGE/"
+# The launcher icon at the sizes Sailfish OS uses for app icons.
+for size in 86 108 128 172 256; do
+    mkdir -p "$STAGE/data/icons/${size}x$size"
+    rsvg-convert -w "$size" -h "$size" "$here/data/icons/waves.svg" \
+        -o "$STAGE/data/icons/${size}x$size/waves.png"
+done
 du -sh "$STAGE/engine"

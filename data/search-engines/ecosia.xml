@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Waves' default search engine. -->
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>Ecosia</ShortName>
+  <Description>Ecosia search</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Url type="text/html" method="GET" template="https://www.ecosia.org/search?q={searchTerms}"/>
+  <Url type="application/x-suggestions+json" method="GET" template="https://ac.ecosia.org/autocomplete?q={searchTerms}&amp;type=list"/>
+  <SearchForm>https://www.ecosia.org/</SearchForm>
+</OpenSearchDescription>

@@ -7,6 +7,7 @@
 set -euo pipefail
 
 wavesdir=/usr/lib64/waves
+waves_icon=/usr/share/icons/hicolor/172x172/apps/waves.png
 
 rules=(
     -e 's|org\.sailfishos\.browser|fyi.pip.waves|g'
@@ -48,4 +49,7 @@ for main in "$@"; do
         { echo "rename-waves: DEPLOYMENT_PATH not found in $pro" >&2; exit 1; }
     # Load Waves' own WebView and engine QML modules.
     echo "DEFINES += BROWSER_QML_IMPORT_PATH=\\\"\\\\\\\"$wavesdir/qml\\\\\\\"\\\"" >> "$main/defaults.pri"
+    # Waves' own name and icon: window title, covers, download notifications.
+    echo "DEFINES += BROWSER_APP_NAME=\\\"\\\\\\\"Waves\\\\\\\"\\\"" >> "$main/defaults.pri"
+    echo "DEFINES += BROWSER_APP_ICON=\\\"\\\\\\\"$waves_icon\\\\\\\"\\\"" >> "$main/defaults.pri"
 done

@@ -173,9 +173,15 @@ mkdir -p "$R%{wavesdir}/qml/Sailfish"
 cp -a "$inst"/usr/lib64/qt5/qml/Sailfish/WebEngine "$inst"/usr/lib64/qt5/qml/Sailfish/WebView \
     "$R%{wavesdir}/qml/Sailfish/"
 cp -a "$inst%{wavesdir}/mozembedlite" "$R%{wavesdir}/"
-# Default search engines, where the engine's DirProvider looks for them.
-install -m 644 embedlite-components/search-engines/*.xml \
+# The search engines the browser offers, where it and the engine's
+# DirProvider look for them: the stock browser's choice, with Ecosia as the
+# default.
+install -m 644 embedlite-components/search-engines/bing.xml \
+    embedlite-components/search-engines/duckduckgo.xml \
+    embedlite-components/search-engines/google.xml \
+    embedlite-components/search-engines/yahoo.xml \
     embedlite-components/search-engines/list.json \
+    data/search-engines/ecosia.xml data/search-engines/qwant.xml \
     "$R%{wavesdir}/mozembedlite/chrome/embedlite/content/"
 
 # The browser.
@@ -183,6 +189,10 @@ install -D -m 755 "$inst/usr/bin/sailfish-browser" "$R%{_bindir}/waves"
 mkdir -p "$R%{_datadir}/waves"
 cp -a "$inst"/usr/share/waves/. "$R%{_datadir}/waves/"
 install -D -m 644 data/waves.desktop "$R%{_datadir}/applications/waves.desktop"
+for size in 86 108 128 172 256; do
+    install -D -m 644 data/icons/${size}x$size/waves.png \
+        "$R%{_datadir}/icons/hicolor/${size}x$size/apps/waves.png"
+done
 install -D -m 644 data/fyi.pip.waves.service "$R%{_datadir}/dbus-1/services/fyi.pip.waves.service"
 install -D -m 644 data/fyi.pip.waves.ui.service "$R%{_datadir}/dbus-1/services/fyi.pip.waves.ui.service"
 # Starts web apps from their app grid links (see webapp.h).
@@ -204,6 +214,7 @@ fi
 %{wavesdir}
 %{_datadir}/waves
 %{_datadir}/applications/waves.desktop
+%{_datadir}/icons/hicolor/*/apps/waves.png
 %{_datadir}/dbus-1/services/fyi.pip.waves.service
 %{_datadir}/dbus-1/services/fyi.pip.waves.ui.service
 %{_datadir}/dbus-1/services/fyi.pip.waves.webapps.service
